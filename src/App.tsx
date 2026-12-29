@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { lazy, Suspense } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import Layout from '@/components/layout/Layout'
 import HomePage from '@/pages/HomePage'
 
@@ -23,52 +24,55 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route
-            path="/blog"
-            element={
-              <Suspense fallback={<PageSkeleton />}>
-                <BlogPage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/blog/:slug"
-            element={
-              <Suspense fallback={<PageSkeleton />}>
-                <BlogPostPage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/projects/:id"
-            element={
-              <Suspense fallback={<PageSkeleton />}>
-                <ProjectPage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/resume"
-            element={
-              <Suspense fallback={<PageSkeleton />}>
-                <ResumePage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={<PageSkeleton />}>
-                <NotFoundPage />
-              </Suspense>
-            }
-          />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+    <>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route element={<Layout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route
+              path="/blog"
+              element={
+                <Suspense fallback={<PageSkeleton />}>
+                  <BlogPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/:slug"
+              element={
+                <Suspense fallback={<PageSkeleton />}>
+                  <BlogPostPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/projects/:id"
+              element={
+                <Suspense fallback={<PageSkeleton />}>
+                  <ProjectPage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/resume"
+              element={
+                <Suspense fallback={<PageSkeleton />}>
+                  <ResumePage />
+                </Suspense>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <Suspense fallback={<PageSkeleton />}>
+                  <NotFoundPage />
+                </Suspense>
+              }
+            />
+          </Route>
+        </Routes>
+      </AnimatePresence>
+      <Analytics />
+    </>
   )
 }
